@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB MOBIL ID - Jual Beli Mobil Bekas & Baru Terpercaya</title>
+    <!-- CSS & Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f97316;
+            --primary-hover: #ea580c;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --white: #ffffff;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-sell {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+        }
+
+        .btn-sell:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: -40px auto 40px;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            position: relative;
+        }
+
+        /* Filter Sidebar */
+        .filters {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group h3 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        select,
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--primary);
+        }
+
+        .price-range {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-filter {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-filter:hover {
+            background: #1e293b;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            margin: 0;
+            border: none;
+            background: var(--light);
+        }
+
+        .btn-search {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Car Grid */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .car-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: var(--dark);
+            display: block;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .car-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .car-info {
+            padding: 1.25rem;
+        }
+
+        .car-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .car-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .car-specs {
+            display: flex;
+            gap: 1rem;
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .car-location {
+            font-size: 0.85rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            animation: modalFadeIn 0.3s;
+            overflow: hidden;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            transition: color 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .modal-header {
+            height: 300px;
+            position: relative;
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .modal-price {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-desc-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-desc {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .modal-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .modal-spec-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .modal-spec-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .modal-spec-value {
+            font-weight: 600;
+            color: var(--dark);
+            text-transform: capitalize;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">JB MOBIL <span>ID</span></a>
+            <div class="nav-links">
+                <a href="#katalog" onclick="document.getElementById('condition').value=''; applyFilters();">Beli
+                    Mobil</a>
+                <a href="#katalog" onclick="document.getElementById('condition').value='baru'; applyFilters();">Mobil
+                    Baru</a>
+                <a href="#" onclick="alert('Fitur Berita akan segera hadir!'); return false;">Berita</a>
+                <a href="https://wa.me/6281938057395?text=Halo,%20saya%20ingin%20menjual%20mobil%20saya."
+                    target="_blank" class="btn-sell">Jual Mobil</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div>
+            <h1>Temukan Mobil Impianmu</h1>
+            <p>Ribuan mobil bekas dan baru berkualitas menanti Anda</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" id="katalog">
+        <!-- Sidebar Filters -->
+        <aside class="filters">
+            <div class="filter-group">
+                <h3>Kondisi</h3>
+                <select id="condition">
+                    <option value="">Semua Kondisi</option>
+                    <option value="bekas">Mobil Bekas</option>
+                    <option value="baru">Mobil Baru</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h3>Merek</h3>
+                <select id="brand">
+                    <option value="">Semua Merek</option>
+                    <option value="toyota">Toyota</option>
+                    <option value="honda">Honda</option>
+                    <option value="daihatsu">Daihatsu</option>
+                    <option value="suzuki">Suzuki</option>
+                    <option value="mitsubishi">Mitsubishi</option>
+                    <option value="hyundai">Hyundai</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h3>Tipe Body</h3>
+                <select id="body">
+                    <option value="">Semua Tipe</option>
+                    <option value="suv">SUV</option>
+                    <option value="mpv">MPV</option>
+                    <option value="sedan">Sedan</option>
+                    <option value="hatchback">Hatchback</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h3>Rentang Harga (Rp)</h3>
+                <div class="price-range">
+                    <input type="number" id="min-price" placeholder="Min">
+                    <span>-</span>
+                    <input type="number" id="max-price" placeholder="Max">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Tahun</h3>
+                <div class="price-range">
+                    <select id="min-year">
+                        <option value="">Min</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2015">2015</option>
+                    </select>
+                    <span>-</span>
+                    <select id="max-year">
+                        <option value="">Max</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Transmisi</h3>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="at" class="transmission"> Automatic (AT)
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="mt" class="transmission"> Manual (MT)
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn-filter" onclick="applyFilters()">Terapkan Filter</button>
+        </aside>
+
+        <!-- Product List -->
+        <div class="content">
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="Cari merk, model, atau tipe mobil...">
+                <button class="btn-search" onclick="applyFilters()"><i class="fas fa-search"></i> Cari</button>
+            </div>
+
+            <div class="results-header">
+                <h2>Rekomendasi Mobil</h2>
+                <select style="width: auto; margin: 0;">
+                    <option>Terbaru</option>
+                    <option>Harga: Rendah ke Tinggi</option>
+                    <option>Harga: Tinggi ke Rendah</option>
+                    <option>Tahun: Paling Baru</option>
+                </select>
+            </div>
+
+            <div class="car-grid" id="car-list">
+                <!-- Cars will be injected here by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color: white;">JB MOBIL <span
+                        style="color: var(--primary);">ID</span></a>
+                <p style="margin-top: 1rem;">Platform jual beli mobil terpercaya di Indonesia. Temukan mobil impianmu
+                    dengan mudah dan aman.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Beli Mobil</h4>
+                <a href="#katalog"
+                    onclick="document.getElementById('condition').value=''; document.getElementById('search').value=''; applyFilters();">Semua
+                    Mobil</a>
+                <a href="#katalog"
+                    onclick="document.getElementById('condition').value='bekas'; document.getElementById('search').value='jakarta'; applyFilters();">Mobil
+                    Bekas Jakarta</a>
+                <a href="#katalog"
+                    onclick="document.getElementById('condition').value='bekas'; document.getElementById('search').value='surabaya'; applyFilters();">Mobil
+                    Bekas Surabaya</a>
+                <a href="#katalog"
+                    onclick="document.getElementById('condition').value='bekas'; document.getElementById('brand').value='toyota'; document.getElementById('search').value=''; applyFilters();">Toyota
+                    Bekas</a>
+                <a href="#katalog"
+                    onclick="document.getElementById('condition').value='bekas'; document.getElementById('brand').value='honda'; document.getElementById('search').value=''; applyFilters();">Honda
+                    Bekas</a>
+            </div>
+            <div class="footer-col">
+                <h4>Dukungan</h4>
+                <a href="#">Pusat Bantuan</a>
+                <a href="#">Syarat & Ketentuan</a>
+                <a href="#">Kebijakan Privasi</a>
+
+                <h4 style="margin-top: 1.5rem; margin-bottom: 1rem;">Hubungi Kami</h4>
+                <p style="color: #cbd5e1; margin-bottom: 0.75rem; font-size: 0.9rem; line-height: 1.5;">Untuk info lebih
+                    lanjut bisa hubungi kami melalui:</p>
+                <a href="https://wa.me/6281938057395?text=Halo,%20saya%20butuh%20bantuan%20mengenai%20JB%20MOBIL%20ID"
+                    target="_blank" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.2rem;"></i> WhatsApp
+                </a>
+                <a href="mailto:muhammad240807@gmail.com" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-envelope" style="color: #ea4335; font-size: 1.2rem;"></i> Email
+                </a>
+            </div>
+            <div class="footer-col">
+                <h4>Ikuti Kami</h4>
+                <div style="display: flex; gap: 1rem; font-size: 1.5rem;">
+                    <a href="https://www.instagram.com/iimmchs?igsh=OGZ4cnRrMzlqNnJ6" target="_blank"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/1b22WymBYr/" target="_blank"><i
+                            class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 JB MOBIL ID. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Mobil -->
+    <div id="carModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <img id="modalImg" src="" alt="Car Image">
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle">Judul Mobil</h2>
+                <div class="modal-price" id="modalPrice">Rp 0</div>
+
+                <a id="modalWaBtn" href="#" target="_blank" class="btn-wa"
+                    style="display: inline-block; background: #25D366; color: white; padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 600; transition: background 0.3s; margin-bottom: 1rem;">
+                    <i class="fab fa-whatsapp" style="font-size: 1.1rem; margin-right: 0.5rem;"></i> Beli via WhatsApp
+                </a>
+
+                <div class="modal-specs-grid">
+                    <div class="modal-spec-item">
+                        <span class="modal-spec-label">Merek</span>
+                        <span class="modal-spec-value" id="modalBrand">-</span>
+                    </div>
+                    <div class="modal-spec-item">
+                        <span class="modal-spec-label">Tahun</span>
+                        <span class="modal-spec-value" id="modalYear">-</span>
+                    </div>
+                    <div class="modal-spec-item">
+                        <span class="modal-spec-label">Transmisi</span>
+                        <span class="modal-spec-value" id="modalTrans">-</span>
+                    </div>
+                    <div class="modal-spec-item">
+                        <span class="modal-spec-label">Kilometer</span>
+                        <span class="modal-spec-value" id="modalMileage">- km</span>
+                    </div>
+                    <div class="modal-spec-item">
+                        <span class="modal-spec-label">Tipe Body</span>
+                        <span class="modal-spec-value" id="modalBody">-</span>
+                    </div>
+                    <div class="modal-spec-item">
+                        <span class="modal-spec-label">Kondisi</span>
+                        <span class="modal-spec-value" id="modalCondition">-</span>
+                    </div>
+                    <div class="modal-spec-item">
+                        <span class="modal-spec-label">Lokasi</span>
+                        <span class="modal-spec-value" id="modalLocation">-</span>
+                    </div>
+                </div>
+
+                <h3 class="modal-desc-title">Deskripsi Mobil</h3>
+                <p class="modal-desc" id="modalDesc">
+                    Deskripsi lengkap mobil akan tampil di sini.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // Sample Data
+        const cars = [
+            {
+                id: 1,
+                title: "Toyota Fortuner 2.4 VRZ TRD Sportivo",
+                brand: "toyota",
+                condition: "bekas",
+                body: "suv",
+                price: 450000000,
+                year: 2021,
+                transmission: "at",
+                mileage: "45.000",
+                location: "Jakarta Selatan",
+                image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                promo: "Hot Deal",
+                description: "Mobil mulus terawat, pajak panjang, tangan pertama dari baru. Interior bersih dan bebas bau rokok. Mesin kering, matic responsif. Kaki-kaki senyap tidak ada bunyi. Dokumen lengkap (BPKB, STNK, Faktur)."
+            },
+            {
+                id: 2,
+                title: "Honda HRV 1.5 SE CVT",
+                brand: "honda",
+                condition: "bekas",
+                body: "suv",
+                price: 380000000,
+                year: 2022,
+                transmission: "at",
+                mileage: "20.000",
+                location: "Tangerang",
+                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Honda HRV SE CVT tahun 2022 warna favorit. Servis record resmi Honda, pemakaian pribadi. Ban masih tebal, AC dingin. Fitur lengkap: Panoramic Sunroof, Honda Sensing, dll. Siap pakai tanpa PR."
+            },
+            {
+                id: 3,
+                title: "Toyota Innova Zenix 2.0 V Hybrid",
+                brand: "toyota",
+                condition: "baru",
+                body: "mpv",
+                price: 532000000,
+                year: 2024,
+                transmission: "at",
+                mileage: "0",
+                location: "Jakarta Barat",
+                image: "https://images.unsplash.com/photo-1632245889029-e406faaa34cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                promo: "Baru",
+                description: "Mobil baru 100% Gress Dealer (Unit Ready Stock). Toyota Innova Zenix Hybrid tipe V. Garansi resmi Toyota Astra Motor. Bonus: Kaca film Lumar, Karpet dasar, Paint protection."
+            },
+            {
+                id: 4,
+                title: "Honda Brio Satya 1.2 E",
+                brand: "honda",
+                condition: "bekas",
+                body: "hatchback",
+                price: 155000000,
+                year: 2020,
+                transmission: "mt",
+                mileage: "65.000",
+                location: "Bekasi",
+                image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Mobil irit cocok untuk harian. Mesin sangat sehat, kopling ringan. AC sangat dingin. Eksterior ada baret pemakaian wajar. Surat-surat aman dan lengkap."
+            },
+            {
+                id: 5,
+                title: "Mitsubishi Pajero Sport 2.4 Dakar",
+                brand: "mitsubishi",
+                condition: "bekas",
+                body: "suv",
+                price: 510000000,
+                year: 2021,
+                transmission: "at",
+                mileage: "52.000",
+                location: "Surabaya",
+                image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Pajero Sport Dakar tahun 2021. Tarikan mesin diesel VGT sangat bertenaga. Sudah Coating. Interior kulit utuh dan bersih. Sunroof berfungsi normal. Harga nego tipis."
+            },
+            {
+                id: 6,
+                title: "Hyundai Creta 1.5 Prime",
+                brand: "hyundai",
+                condition: "bekas",
+                body: "suv",
+                price: 320000000,
+                year: 2022,
+                transmission: "at",
+                mileage: "18.000",
+                location: "Bandung",
+                image: "https://images.unsplash.com/photo-1669023030485-573b6ac99770?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Hyundai Creta tipe tertinggi (Prime) dengan Panoramic Sunroof, BOSE Premium Sound, dan Bluelink. Odometer rendah baru 18rb-an. Garansi panjang dari Hyundai. Kondisi seperti baru."
+            }
+        ];
+
+        // Format Currency
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        };
+
+        // Render Cars
+        const renderCars = (carData) => {
+            const grid = document.getElementById('car-list');
+            grid.innerHTML = '';
+
+            if (carData.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--gray);">Mobil tidak ditemukan. Coba ubah filter Anda.</p>';
+                return;
+            }
+
+            carData.forEach(car => {
+                const card = `
+                    <div class="car-card" style="display: flex; flex-direction: column;">
+                        <div class="car-img">
+                            ${car.promo ? `<span class="badge">${car.promo}</span>` : ''}
+                            <img src="${car.image}" alt="${car.title}" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="car-info" style="flex: 1; display: flex; flex-direction: column;">
+                            <h3 class="car-title">${car.title}</h3>
+                            <div class="car-price">${formatRupiah(car.price)}</div>
+                            <div class="car-specs">
+                                <div class="spec-item">
+                                    <i class="far fa-calendar-alt"></i> ${car.year}
+                                </div>
+                                <div class="spec-item">
+                                    <i class="fas fa-cog"></i> ${car.transmission.toUpperCase()}
+                                </div>
+                                <div class="spec-item">
+                                    <i class="fas fa-tachometer-alt"></i> ${car.mileage} km
+                                </div>
+                            </div>
+                            <div class="car-location" style="margin-bottom: 1.25rem;">
+                                <i class="fas fa-map-marker-alt"></i> ${car.location}
+                            </div>
+                            
+                            <button onclick="openModal(${car.id})" style="width: 100%; background: var(--light); color: var(--dark); border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; font-weight: 600; cursor: pointer; margin-bottom: 0.5rem; transition: background 0.3s; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                                <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i> Lihat Detail Mobil
+                            </button>
+
+                            <a href="https://wa.me/6281938057395?text=Halo,%20saya%20tertarik%20dengan%20mobil%20${encodeURIComponent(car.title)}%20yang%20dijual%20dengan%20harga%20${formatRupiah(car.price)}." target="_blank" class="btn-wa" style="display: block; text-align: center; background: #25D366; color: white; padding: 0.75rem; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: auto; transition: background 0.3s;">
+                                <i class="fab fa-whatsapp" style="font-size: 1.1rem; margin-right: 0.5rem;"></i> Beli via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        };
+
+        // Filter Logic
+        const applyFilters = () => {
+            const condition = document.getElementById('condition').value;
+            const brand = document.getElementById('brand').value;
+            const body = document.getElementById('body').value;
+            const minPrice = document.getElementById('min-price').value;
+            const maxPrice = document.getElementById('max-price').value;
+            const minYear = document.getElementById('min-year').value;
+            const maxYear = document.getElementById('max-year').value;
+            const keyword = document.getElementById('search').value.toLowerCase();
+
+            // Get checked transmissions
+            const transCheckboxes = document.querySelectorAll('.transmission:checked');
+            const transValues = Array.from(transCheckboxes).map(cb => cb.value);
+
+            const filteredCars = cars.filter(car => {
+                let match = true;
+
+                if (condition && car.condition !== condition) match = false;
+                if (brand && car.brand !== brand) match = false;
+                if (body && car.body !== body) match = false;
+                if (minPrice && car.price < parseInt(minPrice)) match = false;
+                if (maxPrice && car.price > parseInt(maxPrice)) match = false;
+                if (minYear && car.year < parseInt(minYear)) match = false;
+                if (maxYear && car.year > parseInt(maxYear)) match = false;
+                if (transValues.length > 0 && !transValues.includes(car.transmission)) match = false;
+
+                if (keyword && !car.title.toLowerCase().includes(keyword) && !car.brand.toLowerCase().includes(keyword) && !car.location.toLowerCase().includes(keyword)) match = false;
+
+                return match;
+            });
+
+            renderCars(filteredCars);
+        };
+
+        // Search logic on input
+        document.getElementById('search').addEventListener('input', applyFilters);
+
+        // Modal Logic
+        const modal = document.getElementById("carModal");
+
+        const openModal = (id) => {
+            const car = cars.find(c => c.id === id);
+            if (!car) return;
+
+            // Set modal data
+            document.getElementById("modalImg").src = car.image;
+            document.getElementById("modalTitle").innerText = car.title;
+            document.getElementById("modalPrice").innerText = formatRupiah(car.price);
+            document.getElementById("modalBrand").innerText = car.brand;
+            document.getElementById("modalYear").innerText = car.year;
+            document.getElementById("modalTrans").innerText = car.transmission.toUpperCase();
+            document.getElementById("modalMileage").innerText = car.mileage + " km";
+            document.getElementById("modalBody").innerText = car.body;
+            document.getElementById("modalCondition").innerText = car.condition;
+            document.getElementById("modalLocation").innerText = car.location;
+            document.getElementById("modalDesc").innerText = car.description || "Deskripsi tidak tersedia.";
+
+            // Set WhatsApp link in modal
+            const waText = `Halo, saya tertarik dengan mobil ${car.title} yang dijual dengan harga ${formatRupiah(car.price)}.`;
+            document.getElementById("modalWaBtn").href = `https://wa.me/6281938057395?text=${encodeURIComponent(waText)}`;
+
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden"; // Prevent scrolling behind modal
+        };
+
+        const closeModal = () => {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        };
+
+        // Close modal when clicking outside of it
+        window.onclick = (event) => {
+            if (event.target == modal) {
+                closeModal();
+            }
+        };
+
+        // Initial Render
+        renderCars(cars);
+    </script>
+</body>
+
+</html>
